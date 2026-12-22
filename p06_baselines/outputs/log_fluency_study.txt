@@ -1,0 +1,64 @@
+$ ./vl -m p06_baselines curve
+
+== Learning curve, boosting {'learning_rate': 0.05, 'max_features': 0.3, 'max_iter': 300, 'max_leaf_nodes': 7}, average of 5 folds ==
+training speakers  r on training clips  r on new speakers  error on training clips  error on new speakers
+-----------------  -------------------  -----------------  -----------------------  ---------------------
+                5                 1.00               0.46                     0.06                   1.34
+               10                 1.00               0.70                     0.05                   1.05
+               20                 1.00               0.76                     0.12                   0.96
+               40                 0.99               0.81                     0.24                   0.82
+               70                 0.97               0.82                     0.35                   0.81
+              102                 0.96               0.83                     0.42                   0.76
+
+$ ./vl -m p06_baselines errors
+
+== Largest misses on new speakers, boosting ==
+experts  model  syllables per s  pause share  pauses  pitch spread semitones
+-------  -----  ---------------  -----------  ------  ----------------------
+      1    5.6             2.50         0.16    3.00                    4.28
+      3    7.5             2.75         0.00    0.00                    8.41
+      4    8.4             2.87         0.00    0.00                    2.90
+      4    8.2             3.23         0.06    1.00                    3.19
+      3    7.1             3.79         0.00    0.00                    9.60
+      3    6.9             3.55         0.00    0.00                    9.06
+      1    4.7             1.92         0.22    3.00                    1.59
+      1    4.6             1.82         0.26    4.00                    0.83
+
+== What the correlation is made of ==
+r over the speakers' averages (who is fluent)      0.923
+r inside a speaker's own 20 answers (which answer was better) 0.350
+
+== Average miss (model minus experts) per band of the guide ==
+experts' score  clips  average miss  within 1 point %
+--------------  -----  ------------  ----------------
+0 to 3             42         +2.50              9.52
+4 to 5            376         +0.69             84.57
+6 to 7            647         +0.34             80.99
+8 to 10          1495         -0.30             92.84
+
+== How each timing feature moves with the score, all clips ==
+feature                    correlation
+-------------------------  -----------
+speaking s                       -0.73
+clip s                           -0.71
+pauses                           -0.70
+pause share                      -0.65
+syllables per s                   0.64
+longest pause s                  -0.59
+pauses per s                     -0.59
+mean pause s                     -0.58
+syllables per s of speech         0.47
+mean run s                        0.27
+voiced share                     -0.17
+pitch spread semitones           -0.13
+pitch range semitones            -0.13
+level spread dB                  -0.11
+
+$ ./vl -m p06_baselines speaker-id
+
+== Naming the speaker from the same features ==
+set      speakers  right %  guessing %
+-------  --------  -------  ----------
+fsdd            6    99.00       16.67
+fluency       128    92.03        0.78
+

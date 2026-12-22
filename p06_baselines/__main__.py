@@ -114,7 +114,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("reproduce", help="rerun every quoted number and compare bit for bit")
     p.add_argument("--only", nargs="+", metavar="STAGE")
     p.add_argument("--from-scratch", action="store_true", help="also train the networks again")
-    sub.add_parser("deck-data", help="write the numbers the deck's widgets use")
+    p = sub.add_parser("deck-data", help="write the numbers and clips the deck uses, outside this repo")
+    p.add_argument("--to", required=True, metavar="FOLDER")
     for name, p in sub.choices.items():
         p.add_argument("--jobs", type=int, default=6, help="processes, one thread each; the result does not change")
     return parser

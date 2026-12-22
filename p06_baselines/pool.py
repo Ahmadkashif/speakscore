@@ -21,6 +21,9 @@ DEFAULT_JOBS = 6
 
 
 def one_thread() -> None:
+    """The cap only reaches libraries that are already loaded, so scikit-learn's OpenMP is loaded first."""
+    import sklearn.ensemble  # noqa: F401
+    import sklearn.svm  # noqa: F401
     import torch
     from threadpoolctl import threadpool_limits
 

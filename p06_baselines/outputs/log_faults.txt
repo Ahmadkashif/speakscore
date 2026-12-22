@@ -1,0 +1,28 @@
+$ ./vl -m p06_baselines fluency --protocol speaker --model ridge --select --save select_right
+
+== Fluency, 5-fold, speakers held out, features: sound, fault: none ==
+model  correlation  95% interval  within 1 point %  same, bands equal %  mean error
+-----  -----------  ------------  ----------------  -------------------  ----------
+ridge        0.798  0.75 to 0.83              84.9                 68.7        0.85
+
+$ ./vl -m p06_baselines fluency --protocol speaker --model ridge --inject leak-select --save leak_select
+
+== Fluency, 5-fold, speakers held out, features: sound, fault: leak-select ==
+model  correlation  95% interval  within 1 point %  same, bands equal %  mean error
+-----  -----------  ------------  ----------------  -------------------  ----------
+ridge        0.804  0.76 to 0.84              85.2                 71.1        0.83
+
+$ ./vl -m p06_baselines fluency --protocol speaker --model ridge --inject leak-scaler --save leak_scaler
+
+== Fluency, 5-fold, speakers held out, features: sound, fault: leak-scaler ==
+model  correlation  95% interval  within 1 point %  same, bands equal %  mean error
+-----  -----------  ------------  ----------------  -------------------  ----------
+ridge        0.811  0.77 to 0.84              85.5                 70.1        0.82
+
+$ ./vl -m p06_baselines fluency --protocol speaker --model ridge --inject leak-speaker --save leak_speaker
+
+== Fluency, 5-fold, speakers held out, features: sound, fault: leak-speaker ==
+model  correlation  95% interval  within 1 point %  same, bands equal %  mean error
+-----  -----------  ------------  ----------------  -------------------  ----------
+ridge        0.860  0.83 to 0.88              90.0                 78.8        0.72
+

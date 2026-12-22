@@ -1,0 +1,22 @@
+$ ./vl -m p06_baselines makemore
+
+== makemore on names, 200000 steps ==
+version    first loss  saturated at start %  train loss  dev loss  lecture's dev loss
+---------  ----------  --------------------  ----------  --------  ------------------
+original        27.88                  62.6      2.1277    2.1751              2.1682
+softmax          3.32                  62.6      2.0696    2.1311              2.1300
+tanh             3.31                   1.6      2.0356    2.1027              2.1027
+kaiming          3.32                  10.0      2.0377    2.1070              2.1070
+batchnorm        3.32                     -      2.0674    2.1057              2.1048
+
+invented by the last version: carlah, amorie, khi, mri, reity, salaysie, mahnen, delynn, jareei, ner
+
+$ ./vl -m p06_baselines makemore --corpus words --stage batchnorm
+
+== makemore on words, 200000 steps ==
+version    first loss  saturated at start %  train loss  dev loss  lecture's dev loss
+---------  ----------  --------------------  ----------  --------  ------------------
+batchnorm        3.26                     -      1.8659    2.0761                   -
+
+invented by the last version: carpalfamill, vition, shreaty, spans, generoublid, diviction, imperful, tchediving, holds, burn
+

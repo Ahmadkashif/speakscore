@@ -1,0 +1,1 @@
+$ ./vl -m p06_baselines train --config esc50.yaml
