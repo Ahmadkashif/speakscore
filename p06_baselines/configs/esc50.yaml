@@ -1,0 +1,5 @@
+# read by: ./vl -m p06_baselines train --config esc50.yaml
+task: esc50
+protocols: [official folds]
+models: [dummy, k-NN, P4 softmax, logistic L2, linear SVM, RBF SVM, tree, random forest, boosting]
+seed: 6
