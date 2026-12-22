@@ -7,7 +7,7 @@ import pytest
 from p06_baselines import ADULT_AGE_YEARS, OUTPUT_DIR
 from p06_baselines.data import speechocean
 
-NUMBER = re.compile(r"(?<![\d.])\d{9}(?!\d)|SPEAKER\d+|(?<![\d.])0\d{3}(?!\d)")
+NUMBER = re.compile(r"(?<![\d.])\d{9}(?!\d)|SPEAKER\d+|(?<![\w.])0\d{3}(?!\w)")
 
 
 def fake_fetch(name: str) -> str:
@@ -42,6 +42,11 @@ def test_no_child_on_disk():
     assert clips.age.min() >= ADULT_AGE_YEARS
     if not speechocean.LABEL_FILES["all"].exists():
         assert {p.name for p in speechocean.ROOT.rglob("*.WAV")} == {p.name for p in clips.paths}
+
+
+def test_the_pattern_finds_numbers_and_spares_hashes():
+    assert NUMBER.findall("speaker 0123, clip 000010011 of SPEAKER0123") == ["0123", "000010011", "SPEAKER0123"]
+    assert not NUMBER.findall("run 0610cfc341, 0.0123, 32.0610")
 
 
 def test_outputs_name_nobody():

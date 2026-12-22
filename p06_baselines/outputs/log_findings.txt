@@ -1,0 +1,35 @@
+$ ./vl -m p06_baselines findings
+
+== 1. Fluency: weak readers (4 or less) the model likes too much ==
+group                  clips  without any pause %  speaking s, median  syllables per s, median  pauses, median  pause share, median
+---------------------  -----  -------------------  ------------------  -----------------------  --------------  -------------------
+weak, scored too high     73                12.33                5.63                     2.17            3.00                 0.23
+weak, others              95                 0.00                8.39                     1.79            4.00                 0.26
+scored 8 or more        1495                81.00                2.24                     3.49            0.00                 0.00
+
+== 2. fsdd: the commonest mix-ups, and how near the two classes are ==
+truth  heard as  clips  rank among all pairs, 1 = nearest
+-----  --------  -----  ---------------------------------
+    7         6     68                                 12
+    1         5     61                                  7
+    8         6     60                                  6
+    0         3     54                                  2
+    6         7     47                                 12
+    6         8     45                                  6
+pairs of classes                                   45
+average distance of a clip from its own class's centre 11.5
+average distance between two classes' centres      7.3
+
+== 3. esc50: the commonest mix-ups, and how near the two classes are ==
+truth           heard as          clips  rank among all pairs, 1 = nearest
+--------------  ----------------  -----  ---------------------------------
+footsteps       fireworks             7                                 13
+fireworks       door_wood_creaks      7                                174
+wind            helicopter            6                                  1
+glass_breaking  can_opening           6                                104
+chainsaw        sea_waves             6                                  3
+engine          washing_machine       6                                  6
+pairs of classes                                   1225
+average distance of a clip from its own class's centre 10.5
+average distance between two classes' centres      12.4
+
