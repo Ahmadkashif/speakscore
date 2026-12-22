@@ -1,6 +1,6 @@
 """The run list: what was changed, one thing at a time, and what it did.
 
-What it is: about twenty configs around one base run, the learning-rate range
+What it is: 23 runs, the base run included, the learning-rate range
 test, the start-up checks and the run log.
 Why it exists in a voice agent: "we use AdamW" is a habit. "AdamW beat SGD by
 this much on our data" is a reason.
@@ -44,12 +44,14 @@ RUNS: dict[str, TrainConfig] = {
     "weight decay 0.1": BASE.with_(weight_decay=0.1),
     "schedule none": BASE.with_(schedule="none"),
     "schedule warmup": BASE.with_(schedule="warmup-cosine"),
+    "seed 7": BASE.with_(seed=7),                 # how large is luck?
+    "seed 8": BASE.with_(seed=8),
     "zero input": BASE.with_(zero_input=True),
     "bug: no zero_grad": BASE.with_(bug="no-zero-grad"),
     "bug: BatchNorm in train mode": BASE.with_(bug="bn-train-mode"),
     "bug: shuffled labels": BASE.with_(bug="shuffled-labels"),
 }
-NOT_A_CANDIDATE = ("zero input", "bug")
+NOT_A_CANDIDATE = ("seed", "zero input", "bug")
 
 
 def run_one(config: TrainConfig, fresh: bool = False) -> dict:

@@ -52,6 +52,8 @@ def add_bakeoff(sub) -> None:
     sub.add_parser("speaker-id", help="name the speaker from the same features")
     p = sub.add_parser("c-curve", help="C of the RBF SVM on digits")
     p.add_argument("--gamma", type=float, default=0.003)
+    sub.add_parser("findings", help="three errors traced back to measured features")
+    sub.add_parser("wrong-rate", help="digits saved at 16 kHz and read as 8 kHz")
     sub.add_parser("nine", help="ROC and PR for nine against the rest")
     p = sub.add_parser("predict", help="label or score a WAV")
     p.add_argument("wav")
@@ -134,6 +136,9 @@ def handler_for(command: str):
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    from p06_baselines.pool import one_thread
+
+    one_thread()                     # everywhere, so that a number never depends on how a command was started
     try:
         return handler_for(args.command)(args) or 0
     except (FileNotFoundError, ValueError) as error:

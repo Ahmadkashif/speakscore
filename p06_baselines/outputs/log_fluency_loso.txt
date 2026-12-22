@@ -1,0 +1,8 @@
+$ ./vl -m p06_baselines fluency --protocol loso --model ridge SVR --save fluency_loso
+
+== Fluency, leave one speaker out, features: sound, fault: none ==
+model  correlation  95% interval  within 1 point %  same, bands equal %  mean error
+-----  -----------  ------------  ----------------  -------------------  ----------
+ridge        0.824  0.79 to 0.85              86.6                 70.9        0.80
+SVR          0.832  0.80 to 0.86              87.5                 69.3        0.78
+

@@ -28,3 +28,9 @@ share of nines                                     10.00 %
 ROC-AUC (guessing gives 0.5)                       0.990
 average precision (guessing gives the share of nines) 0.948
 
+$ ./vl -m p06_baselines wrong-rate
+
+== Digits saved at 16 kHz and read as 8 kHz, official split, logistic regression ==
+right rate                                         98.00 %
+wrong rate                                         10.00 %
+

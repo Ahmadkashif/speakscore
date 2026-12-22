@@ -15,7 +15,7 @@ from p02_features.console import heading, kv, print_table
 from p06_baselines import bakeoff, metrics, tables, zoo
 from p06_baselines.data.speechocean import CREDIT, load
 from p06_baselines.neighbours import Scorer
-from p06_baselines.run_score import chosen
+from p06_baselines.run_score import MODELS, chosen
 
 PAUSE_S = 2.0
 SHOWN = ("syllables per s", "pause share", "pauses", "longest pause s", "pitch spread semitones")
@@ -102,7 +102,8 @@ def run_demo(args) -> None:
 
     stage.step("The whole table, new speakers")
     one = results["labels"]["one_expert"]
-    rows = [(m, "-" if r["r"] is None else f"{r['r']:.3f}", 100 * r["within_one"], 100 * r["band_average"]) for m, r in f["speaker"].items()]
+    rows = [(m, "-" if r["r"] is None else f"{r['r']:.3f}", 100 * r["within_one"], 100 * r["band_average"])
+            for m, r in ((m, f["speaker"][m]) for m in MODELS)]
     print_table(["model", "correlation", "within 1 point %", "same, bands equal %"],
                 rows + [("one expert against four", f"{one['r']:.3f}", 100 * one["within_one"], "-")])
     print(f"\nClips: {CREDIT}. Adult speakers only.")

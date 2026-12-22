@@ -1,0 +1,58 @@
+$ ./vl -m p06_baselines demo --no-play --no-pause
+
+== 1. The student's problem ==
+Was that answer fluent? The teacher has 30 students and no time today.
+This model gives the 0 to 10 fluency score that five experts would give. It is not an IELTS band.
+
+== 2. An answer from a speaker the model has never heard ==
+would play: the answer, "she just never wanted to talk about it, even now."
+syllables per s  pause share  pauses  longest pause s  pitch spread semitones
+---------------  -----------  ------  ---------------  ----------------------
+           2.70         0.14    2.00             0.63                    5.08
+
+== 3. The score ==
+model, trained without this speaker                5.1
+experts' median                                    6
+
+== 4. Why that score: the nearest scored training answers, by rate, pauses and melody ==
+neighbour  experts' score  distance  syllables per s  pause share  pauses  longest pause s  pitch spread semitones
+---------  --------------  --------  ---------------  -----------  ------  ---------------  ----------------------
+        1               6      0.51             2.46         0.15    2.00             0.52                    5.28
+        2               6      0.51             2.39         0.17    2.00             0.70                    8.48
+        3               6      0.52             2.10         0.22    3.00             0.65                    5.64
+would play: neighbour 1, experts gave 6, "i could feel her eyes looking at me."
+would play: neighbour 2, experts gave 6, "i dropped my hand and put it on my side."
+would play: neighbour 3, experts gave 6, "if not, how should they know he was dead?"
+
+== 5. A miss ==
+would play: experts gave 6, the model says 9.0, "it is only for you."
+syllables per s  pause share  pauses  longest pause s  pitch spread semitones
+---------------  -----------  ------  ---------------  ----------------------
+           4.05         0.00    0.00             0.00                   10.06
+
+== 6. The flattering number ==
+split                    correlation  within 1 point %
+-----------------------  -----------  ----------------
+random, speakers shared        0.891             93.91
+new speakers                   0.834             87.27
+
+== 7. The cheat that never listens ==
+Answer with the speaker's average score from training. No audio is used.
+correlation, random split                          0.920
+correlation, new speakers                          none: it has never met them
+
+== 8. The whole table, new speakers ==
+model                    correlation  within 1 point %  same, bands equal %
+-----------------------  -----------  ----------------  -------------------
+always the mean                    -             57.54                34.01
+always 8                           -             62.19                35.06
+k-NN                           0.779             84.61                63.04
+ridge                          0.811             85.47                70.09
+SVR                            0.819             85.98                66.73
+random forest                  0.833             88.63                66.73
+boosting                       0.834             87.27                66.98
+speaker lookup                     -             57.54                34.01
+one expert against four        0.829             57.03                    -
+
+Clips: speechocean762, Zhang et al. 2021, CC BY 4.0. Adult speakers only.
+

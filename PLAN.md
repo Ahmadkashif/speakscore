@@ -275,3 +275,10 @@ Deck sound: up to 4 fluency clips from adults, credited (question 2), plus FSDD 
 | M10 Full `reproduce` | no difference found |
 | M11 `REPORT.md`, README, `NOTICE.md`, deck | every number traced to `outputs/` |
 | M12 Full tests, push, PR | finish report sent |
+
+## l. What changed after approval
+
+- **Adults only.** The owner's rule is "no real child data". So every fluency number uses the 128 adult speakers, 2,560 clips. The official split is cut down the same way and cannot be compared with published numbers. Points above that mention 250 speakers or an "under 18" group did not happen.
+- **P4 import approved.** `p04_gradlab` is read from its own checkout and never edited.
+- **Run log.** One JSON line per run, as planned. No MLflow.
+- **Added while building:** two extra seeds of the base run, the within-speaker correlation, the wrong-sample-rate check and the `findings` command.

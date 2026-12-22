@@ -41,10 +41,8 @@ def run_ninja(args) -> None:
 
 
 def run_sanity(args) -> None:
-    from p06_baselines.pool import one_thread
     from p06_baselines.trainer import load_pictures, make_model, measure
 
-    one_thread()
     val, out = load_pictures("val"), {"ln12": FIRST_LOSS}
     heading("Before training")
     kv("ln(12), the loss of knowing nothing", f"{FIRST_LOSS:.3f}")
@@ -66,9 +64,6 @@ def run_sanity(args) -> None:
 
 
 def run_lr_range(args) -> None:
-    from p06_baselines.pool import one_thread
-
-    one_thread()
     out = {o: ablate.lr_range(o, args.low, args.high) for o in args.optimizer}
     heading("Learning-rate range test")
     print_table(["optimizer", "loss is lowest at", "a tenth of that"], [(o, f"{r['lowest_at']:.2g}", f"{r['lowest_at'] / 10:.2g}") for o, r in out.items()])
@@ -108,10 +103,8 @@ def run_mlp_test(args) -> None:
 
 
 def run_mlp(args) -> None:
-    from p06_baselines.pool import one_thread
     from p06_baselines.trainer import train
 
-    one_thread()
     fields = TrainConfig.__dataclass_fields__
     config = TrainConfig(**{k: v for k, v in vars(args).items() if k in fields})
     state = train(config, args.stop_after)

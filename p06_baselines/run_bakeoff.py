@@ -77,6 +77,50 @@ def run_speaker_id(args) -> None:
     bakeoff.save_results("speaker_id", out)
 
 
+def run_findings(args) -> None:
+    """Three errors traced back to measured features."""
+    from p06_baselines import findings
+
+    stored = bakeoff.read_results()
+    weak = findings.weak_readers(bakeoff.chosen_model(stored["fluency"]["speaker"]))
+    heading("1. Fluency: weak readers (4 or less) the model likes too much")
+    print_table(["group", "clips", "without any pause %", *(f"{f}, median" for f in findings.SHOWN)],
+                [(name, g["clips"], 100 * g["no_pause"], *(g[f] for f in findings.SHOWN)) for name, g in weak.items()])
+    out = {"weak": weak}
+    for number, task in ((2, "fsdd"), (3, "esc50")):
+        protocol = bakeoff.PROTOCOLS[task][-1]
+        where, rows = findings.mixups(task, bakeoff.chosen_model(stored[task][protocol]))
+        labels = [str(d) for d in range(10)] if task == "fsdd" else tables.load(task).extra["classes"]
+        heading(f"{number}. {task}: the commonest mix-ups, and how near the two classes are")
+        print_table(["truth", "heard as", "clips", "rank among all pairs, 1 = nearest"], [(labels[a], labels[b], k, r) for a, b, k, r in rows])
+        kv("pairs of classes", len(where["sorted"]))
+        kv("average distance of a clip from its own class's centre", f"{where['own']:.1f}")
+        kv("average distance between two classes' centres", f"{where['mean_apart']:.1f}")
+        out[task] = {"mixups": [[labels[a], labels[b], k, r] for a, b, k, r in rows], "own": where["own"],
+                     "apart": where["mean_apart"], "pairs": len(where["sorted"])}
+    bakeoff.save_results("findings", out)
+
+
+def run_wrong_rate(args) -> None:
+    """The official digit test saved at 16 kHz, then read as if it were 8 kHz."""
+    from p01_phoneline.io import load_audio
+    from p01_phoneline.resample import resample_to
+    from p02_features.datasets import fsdd_clips
+    from p06_baselines.features import CONFIGS, clip_vector
+
+    table, config = tables.load("fsdd"), CONFIGS["fsdd"]
+    train, test = splits.official(table.extra["official"])[0]
+    model = zoo.make("logistic L2", {"C": 0.1}).fit(table.x[train], table.y[train])
+    clips = [fsdd_clips()[i] for i in test]
+    wrong = np.stack([clip_vector(resample_to(load_audio(c.path)[0].astype(np.float64), config.sr, 2 * config.sr), config) for c in clips])
+    out = {"right_rate": float(np.mean(model.predict(table.x[test]) == table.y[test])),
+           "wrong_rate": float(np.mean(model.predict(wrong.astype(np.float64)) == table.y[test]))}
+    heading("Digits saved at 16 kHz and read as 8 kHz, official split, logistic regression")
+    kv("right rate", 100 * out["right_rate"], "%")
+    kv("wrong rate", 100 * out["wrong_rate"], "%")
+    bakeoff.save_results("wrong_rate", out)
+
+
 def run_c_curve(args) -> None:
     folds = len(splits.leave_one_out(tables.load("fsdd").group))
     points = run_jobs(explore.c_curve_point, [(c, args.gamma, f) for c in explore.C_VALUES for f in range(folds)], args.jobs)

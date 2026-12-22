@@ -1,0 +1,43 @@
+$ ./vl -m p06_baselines mlp-test
+
+== 12-class test set, 4,890 clips ==
+model             accuracy %  macro F1 %
+----------------  ----------  ----------
+MLP (lr 0.003)         83.56       83.52
+MLP (zero input)        8.57        1.32
+P4 softmax             71.04       70.59
+RBF SVM                74.36       74.28
+boosting               67.51       67.19
+dummy                   8.57        1.32
+k-NN                   51.10       50.55
+logistic L2            71.66       71.35
+random forest          66.01       65.39
+tree                   46.32       45.69
+
+$ ./vl -m p06_baselines runs
+id          name                          val accuracy %
+----------  ----------------------------  --------------
+f07ec5d30b  base                                   84.00
+dc47819a7e  optimizer sgd                          79.02
+7f19574322  optimizer momentum                     83.21
+cd732c4f3e  lr 0.0001                              77.09
+18804fc2a3  lr 0.0003                              81.45
+e4e0ae128c  lr 0.003                               85.21
+6a1424d00e  lr 0.01                                84.99
+cf8e64764c  init bad                               64.37
+73aa80789f  norm none                              84.67
+d92ca6ecba  norm none, init bad                    25.59
+d95e7378b6  norm layer                             82.71
+5885a14752  dropout 0                              84.94
+773680aa2e  dropout 0.5                            78.26
+e5283ac647  weight decay 0                         84.06
+d84823a008  weight decay 0.1                       83.64
+0610cfc341  schedule none                          83.91
+c133b9a1b9  schedule warmup                        83.97
+95220f9caf  seed 7                                 83.82
+87817b9d01  seed 8                                 83.37
+30adc313bc  zero input                              8.94
+bd8659970f  bug: no zero_grad                      83.05
+3ce2b75a51  bug: BatchNorm in train mode           22.57
+4f07770666  bug: shuffled labels                    8.98
+

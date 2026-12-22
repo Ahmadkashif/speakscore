@@ -30,7 +30,8 @@ STAGES: dict[str, list[list[str]]] = {
                ["fluency", "--protocol", "speaker", "--model", "ridge", "--inject", "leak-select", "--save", "leak_select"],
                ["fluency", "--protocol", "speaker", "--model", "ridge", "--inject", "leak-scaler", "--save", "leak_scaler"],
                ["fluency", "--protocol", "speaker", "--model", "ridge", "--inject", "leak-speaker", "--save", "leak_speaker"]],
-    "digits_study": [["unsup"], ["c-curve"], ["nine"]],
+    "digits_study": [["unsup"], ["c-curve"], ["nine"], ["wrong-rate"]],
+    "findings": [["findings"]],
     "ninja": [["ninja"], ["ninja", "--dtype", "float32"]],
     "makemore": [["makemore"], ["makemore", "--corpus", "words", "--stage", "batchnorm"]],
     "commands": [["train", "--config", "commands.yaml"]],
@@ -39,7 +40,7 @@ STAGES: dict[str, list[list[str]]] = {
     "mlp_test": [["mlp-test"], ["runs"]],
     "demo": [["demo", "--no-play", "--no-pause"]],
 }
-TRAINED = ("makemore", "runs")           # folders in data/p06_baselines that --from-scratch deletes
+TRAINED = {"makemore": "makemore", "ablate": "runs"}     # stage: its folder in data/p06_baselines, deleted by --from-scratch
 
 
 class Tee:
@@ -84,8 +85,8 @@ def run_reproduce(args) -> int:
     from p06_baselines.__main__ import main
 
     if args.from_scratch:
-        for name in TRAINED:
-            shutil.rmtree(WORK_DIR / name, ignore_errors=True)
+        for stage in set(args.only or STAGES) & set(TRAINED):
+            shutil.rmtree(WORK_DIR / TRAINED[stage], ignore_errors=True)
     verdicts = {}
     for stage in args.only or STAGES:
         clock = Clock()

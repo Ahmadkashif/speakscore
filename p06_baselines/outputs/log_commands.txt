@@ -1,0 +1,15 @@
+$ ./vl -m p06_baselines train --config commands.yaml
+
+== commands, official ==
+model          accuracy %  macro F1 %  folds, low to high %
+-------------  ----------  ----------  --------------------
+dummy                8.57        1.32  8.6 to 8.6
+k-NN                51.10       50.55  51.1 to 51.1
+P4 softmax          71.04       70.59  71.0 to 71.0
+logistic L2         71.66       71.35  71.7 to 71.7
+RBF SVM             74.36       74.28  74.4 to 74.4
+tree                46.32       45.69  46.3 to 46.3
+random forest       66.01       65.39  66.0 to 66.0
+boosting            67.51       67.19  67.5 to 67.5
+picked by its inner score, test clips unseen       logistic L2
+
