@@ -1,14 +1,14 @@
 # Customer brief: P6 Baselines and Training Discipline (Speakscore)
 
-From `learning/research_notes/project-customer-briefs.md`, written 22 Dec 2026 around the user's pick. Page: https://claude.ai/artifact/QxpTtjo35z6ZncwyL9KsLu
+Written 22 Dec 2026. The customer problem was picked from a research vault of real-world problems; this brief aims the build at it.
 
 **Scope:** Small add-on
 
 **Customer:** TOEFL and IELTS test-prep schools
 
-**Their pain:** "My students can't tell whether their IELTS speaking answer is a 6 or a 7 until a teacher has time."
+**The problem, as the customer would put it** (a paraphrase from research notes, not a quote from a real person): "My students can't tell whether their IELTS speaking answer is a 6 or a 7 until a teacher has time."
 
-**Evidence:** Unsourced (model-written) · has estimates. Vault entry `niches/language-schools/test-prep-schools/build.md` in `~/Desktop/code/problem-discovery-index/problem-index/`.
+**Evidence:** Unsourced (model-written) · has estimates. Research vault entry `niches/language-schools/test-prep-schools/build.md`.
 
 ## What changes in the build
 
@@ -29,7 +29,7 @@ Correlation with the expert scores and accuracy within one point, under a speake
 
 > Random splits flatter a speaking-score model because the same student lands in train and test, so I report speaker-held-out numbers and show the gap.
 
-## Before saying it in public
+## Limits and guardrails
 
 - This is not an IELTS band predictor: the data is read speech and its scores are not bands. Claim no band accuracy.
 - The claim of 3-5x more practice is an estimate.
