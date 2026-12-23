@@ -1,0 +1,41 @@
+$ ./vl -m p06_baselines train --config esc50.yaml
+
+== esc50, official folds ==
+model          accuracy %  macro F1 %  folds, low to high %
+-------------  ----------  ----------  --------------------
+dummy                2.00        0.08  2.0 to 2.0
+k-NN                39.25       38.35  36.2 to 41.5
+P4 softmax          56.00       55.50  53.0 to 59.5
+logistic L2         57.80       57.39  54.0 to 61.0
+linear SVM          55.60       55.21  49.5 to 58.0
+RBF SVM             57.40       57.24  53.2 to 61.0
+tree                26.45       26.42  22.0 to 29.8
+random forest       52.20       50.53  49.8 to 56.0
+boosting            52.95       52.76  47.8 to 59.8
+picked by its inner score, test clips unseen       logistic L2
+published baselines (Piczak 2015), %               k-NN 32.2, SVM 39.6, random forest 44.3
+clips whose recording sits in two official folds   9
+
+$ ./vl -m p06_baselines confusion --task esc50
+
+== esc50, official folds, logistic L2: weakest and strongest classes ==
+weakest           right %  strongest        right %
+----------------  -------  ---------------  --------
+footsteps           20.00  thunderstorm        92.50
+engine              20.00  sneezing            87.50
+door_wood_creaks    22.50  toilet_flush        85.00
+helicopter          35.00  door_wood_knock     82.50
+pig                 37.50  rooster             82.50
+
+== Commonest mix-ups ==
+truth           heard as          clips
+--------------  ----------------  -----
+footsteps       fireworks             7
+fireworks       door_wood_creaks      7
+wind            helicopter            6
+glass_breaking  can_opening           6
+chainsaw        sea_waves             6
+engine          washing_machine       6
+frog            cat                   5
+sea_waves       chainsaw              5
+

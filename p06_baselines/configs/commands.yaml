@@ -1,0 +1,5 @@
+# read by: ./vl -m p06_baselines train --config commands.yaml
+task: commands
+protocols: [official]
+models: [dummy, k-NN, P4 softmax, logistic L2, RBF SVM, tree, random forest, boosting]
+seed: 6

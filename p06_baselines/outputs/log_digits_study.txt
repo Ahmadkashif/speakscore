@@ -1,0 +1,36 @@
+$ ./vl -m p06_baselines unsup
+
+== FSDD without labels ==
+columns                                            162
+components that keep 95% of the variance           54
+share kept by the first two                        38.85 %
+k-means k=10 against digits, adjusted Rand index   0.065
+k-means k=6 against speakers, adjusted Rand index  0.753
+PCA then k-NN, official split                      95.33 %
+PCA then k-NN, speaker left out                    52.50 %
+
+$ ./vl -m p06_baselines c-curve
+
+== RBF SVM on digits, speaker left out, gamma 0.003 ==
+C     training clips %  new speakers %
+----  ----------------  --------------
+0.01             78.86           46.87
+ 0.1             95.34           59.20
+   1             99.71           71.33
+  10             99.97           72.23
+ 100            100.00           72.37
+1000            100.00           72.37
+
+$ ./vl -m p06_baselines nine
+
+== Is it a nine? Logistic regression, speaker left out ==
+share of nines                                     10.00 %
+ROC-AUC (guessing gives 0.5)                       0.990
+average precision (guessing gives the share of nines) 0.948
+
+$ ./vl -m p06_baselines wrong-rate
+
+== Digits saved at 16 kHz and read as 8 kHz, official split, logistic regression ==
+right rate                                         98.00 %
+wrong rate                                         10.00 %
+

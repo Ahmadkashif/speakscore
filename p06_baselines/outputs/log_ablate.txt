@@ -1,0 +1,30 @@
+$ ./vl -m p06_baselines ablate
+
+== 23 runs, 15 epochs, validation clips ==
+run                           id          first loss  best epoch  train loss  val loss  val accuracy %  against base
+----------------------------  ----------  ----------  ----------  ----------  --------  --------------  ------------
+base                          f07ec5d30b        2.49          14        0.40      0.50           84.00         +0.00
+optimizer sgd                 dc47819a7e        2.49          14        0.66      0.66           79.02         -4.97
+optimizer momentum            7f19574322        2.49          14        0.47      0.54           83.21         -0.79
+lr 0.0001                     cd732c4f3e        2.49          14        0.75      0.78           77.09         -6.91
+lr 0.0003                     18804fc2a3        2.49          14        0.50      0.57           81.45         -2.54
+lr 0.003                      e4e0ae128c        2.49          15        0.33      0.47           85.21         +1.22
+lr 0.01                       6a1424d00e        2.49          11        0.36      0.48           84.99         +0.99
+init bad                      cf8e64764c    13209.92          15        1.43      1.27           64.37        -19.63
+norm none                     73aa80789f        2.49          15        0.36      0.50           84.67         +0.68
+norm none, init bad           d92ca6ecba    13210.05          15       90.28     61.58           25.59        -58.41
+norm layer                    d95e7378b6        2.49          15        0.41      0.52           82.71         -1.28
+dropout 0                     5885a14752        2.49          14        0.16      0.50           84.94         +0.95
+dropout 0.5                   773680aa2e        2.49          14        0.74      0.66           78.26         -5.74
+weight decay 0                e5283ac647        2.49          14        0.40      0.50           84.06         +0.07
+weight decay 0.1              d84823a008        2.49          14        0.39      0.49           83.64         -0.36
+schedule none                 0610cfc341        2.49          14        0.43      0.51           83.91         -0.09
+schedule warmup               c133b9a1b9        2.49          14        0.39      0.49           83.97         -0.02
+seed 7                        95220f9caf        2.49          15        0.39      0.50           83.82         -0.18
+seed 8                        87817b9d01        2.49          15        0.40      0.51           83.37         -0.63
+zero input                    30adc313bc        2.48           9        2.48      2.48            8.94        -75.06
+bug: no zero_grad             bd8659970f        2.49          15        0.44      0.52           83.05         -0.95
+bug: BatchNorm in train mode  3ce2b75a51        2.49           1        1.48      2.90           22.57        -61.42
+bug: shuffled labels          4f07770666        2.49           1        2.49      2.48            8.98        -75.02
+best on validation                                 lr 0.003
+

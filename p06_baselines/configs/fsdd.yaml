@@ -1,0 +1,5 @@
+# read by: ./vl -m p06_baselines train --config fsdd.yaml
+task: fsdd
+protocols: [official, speaker-out]
+models: [dummy, k-NN, P4 softmax, logistic L2, logistic L1, linear SVM, RBF SVM, tree, random forest, boosting]
+seed: 6

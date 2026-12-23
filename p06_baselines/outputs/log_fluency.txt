@@ -1,0 +1,52 @@
+$ ./vl -m p06_baselines fluency --protocol random speaker official --save fluency
+
+== Fluency, random 5-fold, speakers shared, features: sound, fault: none ==
+model            correlation  95% interval  within 1 point %  same, bands equal %  mean error
+---------------  -----------  ------------  ----------------  -------------------  ----------
+always the mean            -             -              62.2                 35.1        1.51
+always 8                   -             -              62.2                 35.1        1.43
+k-NN                   0.903  0.88 to 0.92              94.4                 89.0        0.60
+ridge                  0.863  0.83 to 0.88              90.4                 79.3        0.72
+SVR                    0.897  0.87 to 0.91              94.0                 85.3        0.62
+random forest          0.886  0.86 to 0.91              93.1                 84.1        0.65
+boosting               0.891  0.87 to 0.91              93.9                 84.6        0.63
+speaker lookup         0.920  0.90 to 0.93              95.7                 83.7        0.55
+picked by its inner score, test clips unseen       k-NN
+
+== Fluency, 5-fold, speakers held out, features: sound, fault: none ==
+model            correlation  95% interval  within 1 point %  same, bands equal %  mean error
+---------------  -----------  ------------  ----------------  -------------------  ----------
+always the mean            -             -              57.5                 34.0        1.51
+always 8                   -             -              62.2                 35.1        1.43
+k-NN                   0.779  0.73 to 0.82              84.6                 63.0        0.87
+ridge                  0.811  0.77 to 0.84              85.5                 70.1        0.82
+SVR                    0.819  0.78 to 0.85              86.0                 66.7        0.81
+random forest          0.833  0.80 to 0.86              88.6                 66.7        0.77
+boosting               0.834  0.80 to 0.86              87.3                 67.0        0.77
+speaker lookup             -             -              57.5                 34.0        1.51
+picked by its inner score, test clips unseen       boosting
+
+== Fluency, official split, chosen speakers only, features: sound, fault: none ==
+model            correlation  95% interval  within 1 point %  same, bands equal %  mean error
+---------------  -----------  ------------  ----------------  -------------------  ----------
+always the mean            -             -              47.0                 33.2        1.46
+always 8                   -             -              64.3                 34.9        1.33
+k-NN                   0.738  0.64 to 0.81              82.9                 68.1        0.89
+ridge                  0.798  0.73 to 0.84              86.8                 66.7        0.79
+SVR                    0.799  0.73 to 0.84              86.5                 65.8        0.79
+random forest          0.814  0.75 to 0.85              89.3                 68.0        0.77
+boosting               0.814  0.75 to 0.85              89.7                 65.2        0.75
+speaker lookup             -             -              47.0                 33.2        1.46
+picked by its inner score, test clips unseen       SVR
+
+$ ./vl -m p06_baselines gap
+
+== What sharing speakers adds: random split minus speakers held out ==
+model          r random  r new speakers  gap     95% interval  gap within 1, points
+-------------  --------  --------------  ------  ------------  --------------------
+k-NN               0.90            0.78  +0.124  0.09 to 0.16                  +9.8
+ridge              0.86            0.81  +0.051  0.04 to 0.07                  +5.0
+SVR                0.90            0.82  +0.078  0.06 to 0.10                  +8.0
+random forest      0.89            0.83  +0.053  0.04 to 0.07                  +4.5
+boosting           0.89            0.83  +0.057  0.04 to 0.07                  +6.6
+
